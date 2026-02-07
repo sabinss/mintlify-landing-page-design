@@ -1,0 +1,152 @@
+/* Reset so full-width sections don't cause horizontal scroll */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* Prevents horizontal scroll from wide backgrounds */
+}
+
+/* ============================================
+   Full-width background image (Mintlify-style)
+   ============================================ */
+
+.hero--full-bg {
+  position: relative;
+  /* Full viewport width – extends edge to edge */
+  width: 100vw;
+  /* Center the section (fixes 100vw scrollbar offset) */
+  margin-left: calc(-50vw + 50%);
+  /* Or use: left: 50%; transform: translateX(-50%); */
+
+  /* Height so the background is visible */
+  min-height: 100vh;
+
+  /* Background image – full width, covers area, centered */
+  background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920');
+  background-size: cover; /* Fills the section, may crop edges */
+  background-position: center; /* Keeps image centered */
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* Optional: parallax effect like many hero sections */
+
+  /* Content on top of the image */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+}
+
+/* Optional: dark overlay for better text readability (like Mintlify) */
+.hero--full-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.4),
+    rgba(0, 0, 0, 0.6)
+  );
+  z-index: 0;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  padding: 2rem;
+}
+
+.hero__content h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin: 0 0 1rem;
+  font-weight: 700;
+}
+
+.hero__content p {
+  font-size: 1.25rem;
+  margin: 0 0 2rem;
+  opacity: 0.95;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: white;
+  color: #111;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 8px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   Mintlify color palette – CSS variables
+   ============================================ */
+
+:root {
+  /* Primary brand green – CTAs, links, highlights */
+  --color-primary: #18e299;
+
+  /* Primary light / mint – hover states, subtle backgrounds, secondary UI */
+  --color-primary-light: #90ecc5;
+
+  /* Dark background – main surface, hero, footer */
+  --color-bg: #08090b;
+}
+
+/* ============================================ */
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: var(--color-bg);
+}
+
+.hero--full-bg {
+  position: relative;
+  background-image: url('./assets/mintlify-bg-image.png');
+  width: 100vw;
+  height: 100vh;
+}
+
+.brand-logo img {
+  width: 150px;
+  height: 40px;
+  display: block;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1rem 2rem;
+  box-sizing: border-box;
+}
+
+.header-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #fff;
+}
